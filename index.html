@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <!-- ตั้งค่าชุดอักขระภาษาไทยและการปรับขนาดตามหน้าจอ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My portfolio</title>
+
+    <!-- เชื่อมต่อไฟล์ CSS และฟอนต์จาก Google Fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kalnia+Glaze:wght@100..700&family=Luckiest+Guy&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- กล่องหลักคลุมโครงสร้างทั้งหมดของหน้าเว็บ -->
+    <div class="browser">
+
+        <!-- แถบเมนูนำทางด้านบน -->
+        <nav class="navbar">
+            <div class="logo">My Portfolio</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+
+        <!-- ส่วนแนะนำตัวหลัก (Hero Section) -->
+        <section class="hero" id="home">
+            <div class="profile-image">
+                <img src="images/Gemini_Generated_Image_le6umple6umple6u.jpg" alt="รูปโปรไฟล์">
+            </div>
+            <div class="hero-text">
+                <h1>สวัสดี! ยินดีต้อนรับ</h1>
+                <p>ผมกำลังเรียนเขียนเว็บ</p>
+                <p>และนี่คือพอร์ตโฟลิโอของผม</p>
+            </div>
+        </section>
+
+        <!-- ส่วนแสดงผลงาน (Project Section) -->
+        <section class="project" id="about">
+            <h2>ผลงานของผม</h2>
+            <div class="project-container">
+                <!-- การ์ดผลงานชิ้นที่ 1 -->
+                <div class="project-card">
+                    <div class="project-image project-one">project 1</div>
+                    <div class="project-description">
+                        <span class="line line-long"></span>
+                        <span class="line line-short"></span>
+                    </div>
+                </div>
+
+                <!-- การ์ดผลงานชิ้นที่ 2 -->
+                <div class="project-card">
+                    <div class="project-image project-two">project 2</div>
+                    <div class="project-description">
+                        <span class="line line-long"></span>
+                        <span class="line line-short"></span>
+                    </div>
+                </div>
+
+                <!-- การ์ดผลงานชิ้นที่ 3 -->
+                <div class="project-card">
+                    <div class="project-image project-three">project 3</div>
+                    <div class="project-description">
+                        <span class="line line-long"></span>
+                        <span class="line line-short"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ส่วนติดต่อ (Contact Section) -->
+        <section class="contact" id="contact">
+            <!-- ข้อความหัวข้อและคำชวนส่งข้อความ -->
+            <div class="contact-text">
+                <h2>ติดต่อผม</h2>
+                <p>ส่งข้อความหาผมได้เลย</p>
+            </div>
+
+            <!-- ฟอร์มส่งข้อความ (แก้ onsubmit และชื่อฟังก์ชัน sendMessage ให้ตรงกัน) -->
+            <form class="contact-form" onsubmit="sendMessage(event)">
+                <input type="text" id="name" placeholder="ชื่อของคุณ" required>
+                <textarea id="message" placeholder="ข้อความถึงผม..." required></textarea>
+                <button type="submit">ส่งข้อความ</button>
+            </form>
+        </section>
+
+        <!-- สคริปต์แจ้งเตือนเมื่อส่งฟอร์ม -->
+        <script>
+            function sendMessage(event) {
+                // ป้องกันไม่ให้หน้าเว็บรีเฟรชตอนกดปุ่มส่ง
+                event.preventDefault();
+                // ดึงค่าชื่อจากช่อง input
+                const name = document.getElementById('name').value;
+                // แสดงข้อความขอบคุณผู้ส่ง
+                alert("ขอบคุณคุณ " + name + " ที่ส่งข้อความถึงฉัน");
+                // ล้างค่าในฟอร์มให้กลับเป็นค่าว่าง
+                event.target.reset();
+            }
+        </script>
+
+    </div>
+</body>
+</html>

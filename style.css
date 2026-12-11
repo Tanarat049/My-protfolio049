@@ -1,0 +1,299 @@
+/* =====================================================
+   1. ตั้งค่าพื้นฐาน (Reset CSS)
+   ===================================================== */
+
+/* แก้จาก - เป็น * เพื่อเลือกทุก Element บนหน้าเว็บ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ตั้งค่าฟอนต์หลักและสีพื้นหลังของหน้าเว็บ */
+body {
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 500;
+    font-style: normal;
+    background: #e8cfa9;
+}
+
+/* =====================================================
+   2. โครงสร้างหลักของหน้าเว็บ
+   ===================================================== */
+
+/* กล่องหลักคลุมหน้าเว็บให้อยู่กึ่งกลางหน้าจอ */
+.browser {
+    max-width: 1800px;
+    margin: 0 auto;
+    background: #1f2429;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =====================================================
+   3. แถบเมนูด้านบน (Navbar)
+   ===================================================== */
+
+/* แถบเมนูด้านบน จัดโลโก้ซ้ายและลิงก์ขวา */
+.navbar {
+    background: #14171a;
+    padding: 24px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* โลโก้สีเหลืองทองขนาดใหญ่ */
+.logo {
+    color: #f3b54a;
+    font-size: 55px;
+    font-weight: 700;
+}
+
+/* กลุ่มลิงก์เมนูเรียงแนวนอน */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* สไตล์ลิงก์เมนูและระยะเวลาเปลี่ยนสี */
+.nav-links a {
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 500;
+    color: #f7f4ef;
+    transition: 0.3s;
+}
+
+/* เปลี่ยนสีลิงก์เป็นสีเหลืองทองเมื่อชี้เมาส์ */
+.nav-links a:hover {
+    color: #f3b54a;
+}
+
+/* =====================================================
+   4. ส่วนแนะนำตัวหลัก (Hero Section)
+   ===================================================== */
+
+/* จัดรูปโปรไฟล์กับข้อความให้อยู่กึ่งกลางแนวนอนและแนวตั้ง */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+    min-height: 200px;
+    color: #f7f4ef;
+}
+
+/* กรอบรูปโปรไฟล์ทรงกลมขอบสีทอง */
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: #f7f4ef;
+    border: 5px solid #f3b54a;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* บังคับรูป <img> ให้เต็มกรอบวงกลมโดยไม่เสียสัดส่วน */
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* กล่องข้อความแนะนำตัว */
+.hero-text {
+    font-size: 24px;
+    max-width: 520px;
+    margin-bottom: 5px;
+}
+
+/* ย่อหน้าข้อความในส่วน Hero (แก้คอมเมนต์เดิมที่เขียนสลับกับเรื่อง max-width) */
+.hero-text p {
+    font-size: 18px;
+    color: blue;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   5. ส่วนแสดงผลงาน (Project Section)
+   ===================================================== */
+
+/* กล่องส่วนแสดงผลงานพื้นหลังสีขาวนวล */
+.project {
+    padding: 24px 48px 55px;
+    background: #f7f4ef;
+}
+
+/* หัวข้อของส่วนผลงาน */
+.project h2 {
+    font-size: 28px;
+    margin-bottom: 24px;
+    color: #1f2429;
+}
+
+/* จัดการ์ดผลงานเป็น 3 คอลัมน์เท่ากัน */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* การ์ดผลงานแต่ละใบ */
+.project-card {
+    background: #f3b54a;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* เอฟเฟกต์การ์ดขยับขึ้นและเงากว้างขึ้นเมื่อชี้เมาส์ */
+.project-card:hover {
+    transform: translateY(40px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* กล่องรูปภาพหรือข้อความหน้าปกของแต่ละโปรเจกต์ */
+.project-image {
+    height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+/* รูป <img> ภายในกล่องผลงานขยายเต็มกรอบ */
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* สีพื้นหลังและสีตัวอักษรของโปรเจกต์ที่ 1 */
+.project-one {
+    background: #14171a;
+    color: #f7f4ef;
+}
+
+/* สีพื้นหลังและสีตัวอักษรของโปรเจกต์ที่ 2 */
+.project-two {
+    background: #1f2429;
+    color: #f7f4ef;
+}
+
+/* สีพื้นหลังและสีตัวอักษรของโปรเจกต์ที่ 3 */
+.project-three {
+    background: #14171a;
+    color: #f7f4ef;
+}
+
+/* กล่องรายละเอียดใต้รูปผลงาน */
+.project-description {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* เส้นจำลองข้อความพื้นฐาน */
+.line {
+    height: 15px;
+    flex-shrink: 0;
+    background: #1f2429;
+    border-radius: 10px;
+}
+
+/* เส้นจำลองแบบยาว */
+.line-long {
+    width: 200px;
+}
+
+/* เส้นจำลองแบบสั้น */
+.line-short {
+    width: 100px;
+
+}
+
+/* =====================================================
+   6. ส่วนติดต่อ (Contact Section)
+   ===================================================== */
+
+/* กล่องส่วนติดต่อ (แก้ grid-template-columns ที่เว้นว่างไว้เป็น 1fr) */
+.contact {
+    background: #f7f4ef;
+    padding: 20px 20px 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+}
+
+/* หัวข้อในส่วนข้อความติดต่อ */
+.contact-text h2 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+/* ย่อหน้าในส่วนข้อความติดต่อ */
+.contact-text p {
+    font-size: 20px;
+    color: blue;
+}
+
+/* จัดฟอร์มส่งข้อความเรียงเป็นคอลัมน์แนวตั้ง */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ช่องกรอกข้อความ input และ textarea */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #f3b54a;
+    border-radius: 10px;
+    font-family: "prompt", sans-serif;
+    font-size: 16px;
+    outline: none;
+    background: #f3b54a;
+}
+
+/* ความสูงและการปรับขนาดแนวตั้งของช่องข้อความยาว */
+.contact-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* สีขอบของช่อง input */
+.contact-form input {
+    border-color: #f3b54a;
+}
+
+/* ปุ่มกดส่งข้อความ */
+.contact-form button {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #14171a;
+    color: #f7f4ef;
+    font-family: "prompt", sans-serif;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* เปลี่ยนสีปุ่มเมื่อนำเมาส์ไปชี้ */
+.contact-form button:hover {
+    background: #ac6f06;
+}
